@@ -1,0 +1,72 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - name: Setup Hugo Extended
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.162.1"
+          extended: true
+
+      - name: Build
+        run: hugo --minify
+
+      - name: Authenticate with GCP
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Upload HTML (no-cache)
+        uses: google-github-actions/upload-cloud-storage@v2
+        with:
+          path: site/public
+          destination: ${{ secrets.GCS_BUCKET }}
+          headers: |-
+            cache-control: public, max-age=0, must-revalidate
+          glob: "**/*.html"
+          process_gcloudignore: false
+
+      - name: Upload hashed assets (long-cache)
+        uses: google-github-actions/upload-cloud-storage@v2
+        with:
+          path: site/public
+          destination: ${{ secrets.GCS_BUCKET }}
+          headers: |-
+            cache-control: public, max-age=31536000, immutable
+          glob: "**/*.{css,js,woff,woff2}"
+          process_gcloudignore: false
+
+      - name: Upload images (mid-cache)
+        uses: google-github-actions/upload-cloud-storage@v2
+        with:
+          path: site/public
+          destination: ${{ secrets.GCS_BUCKET }}
+          headers: |-
+            cache-control: public, max-age=86400
+          glob: "**/*.{png,jpg,jpeg,gif,webp,svg,ico}"
+          process_gcloudignore: false
+
+      - name: Setup gcloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Invalidate CDN cache
+        run: |
+          gcloud compute url-maps invalidate-cdn-cache ${{ secrets.GCP_URL_MAP }} \
+            --path "/*" \
+            --global
+        continue-on-error: true

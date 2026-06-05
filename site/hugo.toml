@@ -1,0 +1,47 @@
+baseURL = "https://tudominio.com/"
+locale = "es"
+defaultContentLanguage = "es"
+title = "Blog"
+theme = "congo"
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  colorScheme = "congo"
+  defaultAppearance = "dark"
+  autoSwitchAppearance = true
+  enableSearch = true
+  enableCodeCopy = true
+  [params.footer]
+    showScrollToTop = true
+  dateFormat = "2 January, 2006"
+  description = "Blog de arquitectura de software"
+
+  [params.homepage]
+    layout = "background"
+    showRecent = true
+    showRecentItems = 5
+
+  [params.article]
+    showDate = true
+    showReadingTime = true
+    showTableOfContents = true
+    showTaxonomies = true
+    showWordCount = false
+    showEdit = false
+
+  [params.list]
+    showSummary = true
+
+[taxonomies]
+  tag = "tags"
+  series = "series"
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    lineNos = true
+    lineNumbersInTable = false
+  [markup.goldmark.renderer]
+    unsafe = true

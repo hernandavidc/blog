@@ -1,0 +1,28 @@
+backend:
+  name: git-gateway
+
+local_backend: true
+
+media_folder: static/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: Artículos
+    folder: content/posts
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: date, label: Fecha, widget: datetime, format: "2006-01-02", date_format: "DD/MM/YYYY", time_format: false }
+      - { name: draft, label: Borrador, widget: boolean, default: true }
+      - name: series
+        label: Serie
+        widget: list
+        required: false
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+      - { name: description, label: Descripción, widget: text, required: false }
+      - { name: body, label: Contenido, widget: markdown }
