@@ -1,4 +1,7 @@
-baseURL = "https://tudominio.com/"
+# Decisión 009: alojado en GitHub Pages como project site (repo "blog").
+# El workflow sobreescribe este baseURL con el real en cada deploy; este
+# valor es el fallback para builds locales (`hugo`). `hugo server` lo ignora.
+baseURL = "https://hernandavidc.github.io/blog/"
 locale = "es"
 defaultContentLanguage = "es"
 title = "Blog"
@@ -13,10 +16,21 @@ theme = "congo"
   autoSwitchAppearance = true
   enableSearch = true
   enableCodeCopy = true
-  [params.footer]
-    showScrollToTop = true
   dateFormat = "2 January, 2006"
   description = "Blog de arquitectura de software"
+
+  [params.author]
+    name = "Hernán David Álvarez Caballero"
+    headline = "Ingeniería de software · sistemas distribuidos · optimización de costos"
+    bio = "Escribo sobre arquitectura de software y decisiones de diseño."
+    links = [
+      { linkedin = "https://www.linkedin.com/in/hernan-david-alvarez-caballero/" },
+      { github = "https://github.com/hernandavidc" },
+      # { email = "mailto:tu-correo@dominio.com" },
+    ]
+
+  [params.footer]
+    showScrollToTop = true
 
   [params.homepage]
     layout = "background"
@@ -24,6 +38,7 @@ theme = "congo"
     showRecentItems = 5
 
   [params.article]
+    showAuthor = true
     showDate = true
     showReadingTime = true
     showTableOfContents = true
