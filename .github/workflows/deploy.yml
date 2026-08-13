@@ -31,42 +31,41 @@ jobs:
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-      - name: Upload HTML (no-cache)
-        uses: google-github-actions/upload-cloud-storage@v2
-        with:
-          path: site/public
-          destination: ${{ secrets.GCS_BUCKET }}
-          headers: |-
-            cache-control: public, max-age=0, must-revalidate
-          glob: "**/*.html"
-          process_gcloudignore: false
-
-      - name: Upload hashed assets (long-cache)
-        uses: google-github-actions/upload-cloud-storage@v2
-        with:
-          path: site/public
-          destination: ${{ secrets.GCS_BUCKET }}
-          headers: |-
-            cache-control: public, max-age=31536000, immutable
-          glob: "**/*.{css,js,woff,woff2}"
-          process_gcloudignore: false
-
-      - name: Upload images (mid-cache)
-        uses: google-github-actions/upload-cloud-storage@v2
-        with:
-          path: site/public
-          destination: ${{ secrets.GCS_BUCKET }}
-          headers: |-
-            cache-control: public, max-age=86400
-          glob: "**/*.{png,jpg,jpeg,gif,webp,svg,ico}"
-          process_gcloudignore: false
-
       - name: Setup gcloud CLI
         uses: google-github-actions/setup-gcloud@v2
 
-      - name: Invalidate CDN cache
+      # Decisión 005: rsync -r -d sincroniza y BORRA del bucket los objetos
+      # que ya no existen en el build (artículos eliminados o renombrados).
+      - name: Sync to GCS (upload + delete stale)
+        run: gsutil -m rsync -r -d public "gs://${{ secrets.GCS_BUCKET }}"
+
+      # Decisión 005: estrategia de caché de tres niveles.
+      # rsync sube sin Cache-Control; setmeta lo aplica por tipo de archivo.
+      # Tolerante a tipos ausentes (|| true evita fallar si un glob no matchea).
+      - name: Apply Cache-Control headers
         run: |
-          gcloud compute url-maps invalidate-cdn-cache ${{ secrets.GCP_URL_MAP }} \
-            --path "/*" \
-            --global
-        continue-on-error: true
+          bucket="gs://${{ secrets.GCS_BUCKET }}"
+          set_cc() {
+            cc="$1"; shift
+            for ext in "$@"; do
+              gsutil ls "$bucket/**/*.$ext" 2>/dev/null \
+                | gsutil -m setmeta -h "Cache-Control:$cc" -I || true
+            done
+          }
+          # HTML y otros textos que cambian en cada deploy: sin caché.
+          set_cc "public, max-age=0, must-revalidate"  html xml json txt
+          # Assets con hash en el nombre (content hashing de Hugo): inmutables 1 año.
+          set_cc "public, max-age=31536000, immutable"  css js woff woff2
+          # Imágenes: sin hash automático, TTL medio de 24 h.
+          set_cc "public, max-age=86400"  png jpg jpeg gif webp svg ico
+
+      # Decisión 006: el CDN es Cloudflare, no Cloud CDN. Tras el deploy hay que
+      # purgar el edge de Cloudflare (Page Rule "Cache Everything" ignora el
+      # max-age=0 del HTML), o el sitio sirve contenido viejo hasta expirar TTL.
+      - name: Purge Cloudflare cache
+        run: |
+          curl -sf -X POST \
+            "https://api.cloudflare.com/client/v4/zones/${{ secrets.CLOUDFLARE_ZONE_ID }}/purge_cache" \
+            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}'

@@ -1,0 +1,89 @@
+<svg viewBox="0 0 1560 470" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#d4d4d4"/>
+    </marker>
+    <marker id="arrowObs" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#8ab4f8"/>
+    </marker>
+  </defs>
+
+  <!-- ===== Clientes ===== -->
+  <rect x="20" y="40" width="200" height="300" rx="6" fill="#3c3c3c"/>
+  <text x="120" y="66" fill="#ffffff" font-size="15" font-weight="bold" text-anchor="middle">Clientes</text>
+  <rect x="50" y="90"  width="140" height="44" rx="4" fill="#141414" stroke="#5a5a5a"/>
+  <text x="120" y="117" fill="#ffffff" font-size="13" text-anchor="middle">Web App</text>
+  <rect x="50" y="176" width="140" height="44" rx="4" fill="#141414" stroke="#5a5a5a"/>
+  <text x="120" y="203" fill="#ffffff" font-size="13" text-anchor="middle">Mobile App</text>
+  <rect x="50" y="262" width="140" height="44" rx="4" fill="#141414" stroke="#5a5a5a"/>
+  <text x="120" y="289" fill="#ffffff" font-size="13" text-anchor="middle">Cliente externo</text>
+
+  <!-- ===== Dispatcher / API Gateway ===== -->
+  <rect x="270" y="30" width="890" height="410" rx="6" fill="#404040"/>
+  <text x="715" y="56" fill="#ffffff" font-size="15" font-weight="bold" text-anchor="middle">Dispatcher / API Gateway</text>
+
+  <!-- Políticas en línea -->
+  <rect x="300" y="150" width="120" height="48" rx="4" fill="#141414" stroke="#5a5a5a"/>
+  <text x="360" y="179" fill="#ffffff" font-size="12.5" text-anchor="middle">Autenticación</text>
+  <rect x="450" y="150" width="110" height="48" rx="4" fill="#141414" stroke="#5a5a5a"/>
+  <text x="505" y="179" fill="#ffffff" font-size="12.5" text-anchor="middle">Validación</text>
+  <rect x="590" y="150" width="120" height="48" rx="4" fill="#141414" stroke="#5a5a5a"/>
+  <text x="650" y="179" fill="#ffffff" font-size="12.5" text-anchor="middle">Rate limiting</text>
+
+  <!-- Routing / Dispatcher: punto de despacho (resaltado) -->
+  <rect x="760" y="142" width="150" height="64" rx="5" fill="#1c2a3a" stroke="#8ab4f8" stroke-width="2"/>
+  <text x="835" y="170" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Routing /</text>
+  <text x="835" y="188" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Dispatcher</text>
+
+  <!-- flujo entre políticas -->
+  <line x1="420" y1="174" x2="448" y2="174" stroke="#d4d4d4" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="560" y1="174" x2="588" y2="174" stroke="#d4d4d4" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="710" y1="174" x2="758" y2="174" stroke="#d4d4d4" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- ===== Observabilidad: capa transversal ===== -->
+  <rect x="300" y="352" width="610" height="58" rx="6" fill="#1c2a3a" stroke="#8ab4f8" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="605" y="377" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Observabilidad</text>
+  <text x="605" y="396" fill="#9fb6d4" font-size="11" text-anchor="middle">capa transversal · logging · métricas · tracing</text>
+
+  <!-- flechas punteadas: los componentes EMITEN telemetría hacia observabilidad -->
+  <line x1="360" y1="200" x2="360" y2="350" stroke="#8ab4f8" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowObs)"/>
+  <line x1="505" y1="200" x2="505" y2="350" stroke="#8ab4f8" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowObs)"/>
+  <line x1="650" y1="200" x2="650" y2="350" stroke="#8ab4f8" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowObs)"/>
+  <line x1="835" y1="208" x2="835" y2="350" stroke="#8ab4f8" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowObs)"/>
+
+  <!-- ===== Servidores / Servicios Backend ===== -->
+  <rect x="1320" y="30" width="220" height="410" rx="6" fill="#3c3c3c"/>
+  <text x="1430" y="52" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">Servidores /</text>
+  <text x="1430" y="70" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">Servicios Backend</text>
+  <rect x="1350" y="92"  width="160" height="46" rx="4" fill="#141414" stroke="#5a5a5a"/>
+  <text x="1430" y="120" fill="#ffffff" font-size="13" text-anchor="middle">User Service</text>
+  <rect x="1350" y="177" width="160" height="46" rx="4" fill="#141414" stroke="#5a5a5a"/>
+  <text x="1430" y="205" fill="#ffffff" font-size="13" text-anchor="middle">Order Service</text>
+  <rect x="1350" y="262" width="160" height="46" rx="4" fill="#141414" stroke="#5a5a5a"/>
+  <text x="1430" y="290" fill="#ffffff" font-size="13" text-anchor="middle">Payment Service</text>
+  <rect x="1350" y="347" width="160" height="46" rx="4" fill="#141414" stroke="#5a5a5a"/>
+  <text x="1430" y="375" fill="#ffffff" font-size="13" text-anchor="middle">Notification Service</text>
+
+  <!-- ===== Clientes -> Autenticación ===== -->
+  <path d="M190 112 C 245 112, 250 174, 298 174" fill="none" stroke="#d4d4d4" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M190 198 C 245 198, 250 174, 298 174" fill="none" stroke="#d4d4d4" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M190 284 C 245 284, 250 174, 298 174" fill="none" stroke="#d4d4d4" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- ===== Routing/Dispatcher -> Servicios (el despacho sale de aquí) ===== -->
+  <path d="M910 165 C 1120 150, 1160 115, 1348 115" fill="none" stroke="#d4d4d4" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M910 172 C 1120 185, 1160 200, 1348 200" fill="none" stroke="#d4d4d4" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M910 180 C 1120 230, 1160 285, 1348 285" fill="none" stroke="#d4d4d4" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M910 188 C 1120 290, 1160 370, 1348 370" fill="none" stroke="#d4d4d4" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- etiquetas de ruta -->
+  <g font-size="11.5" text-anchor="middle">
+    <rect x="1205" y="103" width="74" height="20" rx="3" fill="#2b2b2b"/>
+    <text x="1242" y="117" fill="#cfcfcf">/users</text>
+    <rect x="1205" y="190" width="74" height="20" rx="3" fill="#2b2b2b"/>
+    <text x="1242" y="204" fill="#cfcfcf">/orders</text>
+    <rect x="1200" y="248" width="84" height="20" rx="3" fill="#2b2b2b"/>
+    <text x="1242" y="262" fill="#cfcfcf">/payments</text>
+    <rect x="1192" y="333" width="100" height="20" rx="3" fill="#2b2b2b"/>
+    <text x="1242" y="347" fill="#cfcfcf">/notifications</text>
+  </g>
+</svg>
