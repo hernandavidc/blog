@@ -20,7 +20,7 @@ theme = "congo"
   description = "Blog de arquitectura de software"
 
   [params.author]
-    name = "Hernán David Álvarez Caballero"
+    name = "Hernan David Alvarez Caballero"
     headline = "Ingeniería de software · sistemas distribuidos · optimización de costos"
     bio = "Escribo sobre arquitectura de software y decisiones de diseño."
     links = [
@@ -60,3 +60,15 @@ theme = "congo"
     lineNumbersInTable = false
   [markup.goldmark.renderer]
     unsafe = true
+
+# Menú superior. pageRef respeta el baseURL (subpath /blog/ o dominio propio),
+# a diferencia de una url fija. "tags" apunta a la taxonomía que Congo genera.
+[menu]
+  [[menu.main]]
+    name = "Artículos"
+    pageRef = "posts"
+    weight = 10
+  [[menu.main]]
+    name = "Etiquetas"
+    pageRef = "tags"
+    weight = 20

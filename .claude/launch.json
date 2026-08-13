@@ -4,8 +4,8 @@
     {
       "name": "hugo",
       "runtimeExecutable": "hugo",
-      "runtimeArgs": ["server", "-D", "-s", "site", "--port", "1313"],
-      "port": 1313
+      "runtimeArgs": ["server", "--disableFastRender", "--source", "site", "--port", "1377"],
+      "port": 1377
     }
   ]
 }

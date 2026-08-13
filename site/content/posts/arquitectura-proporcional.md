@@ -4,7 +4,7 @@ date: 2026-08-12
 draft: false
 description: "Por qué la pregunta correcta no es cómo montar un blog, sino cuánta arquitectura justifica el requerimiento real. Un caso de estudio sobre costo, complejidad y el valor de cambiar de opinión barato."
 series: ["Arquitectura de un blog"]
-tags: ["arquitectura", "sistemas-distribuidos", "optimización-de-costos", "github-pages", "reversibilidad", "hugo"]
+tags: ["arquitectura", "sistemas-distribuidos", "reversibilidad"]
 ---
 
 En arquitectura de software se practica sobre todo *qué* construir, pero la decisión
