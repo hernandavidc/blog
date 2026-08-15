@@ -21,7 +21,7 @@ theme = "congo"
 
   [params.author]
     name = "Hernan David Alvarez Caballero"
-    headline = "Ingeniería de software · sistemas distribuidos · optimización de costos"
+    headline = "Ingeniería de software · Magister en Ingeniería de Software"
     bio = "Escribo sobre arquitectura de software y decisiones de diseño."
     links = [
       { linkedin = "https://www.linkedin.com/in/hernan-david-alvarez-caballero/" },
@@ -72,3 +72,26 @@ theme = "congo"
     name = "Etiquetas"
     pageRef = "tags"
     weight = 20
+
+  # Footer: iconos de contacto en todas las páginas (Congo renderiza .Params.icon).
+  # showName = false → solo el icono, sin texto.
+  [[menu.footer]]
+    name = "LinkedIn"
+    title = "LinkedIn"
+    url = "https://www.linkedin.com/in/hernan-david-alvarez-caballero/"
+    weight = 10
+    [menu.footer.params]
+      icon = "linkedin"
+      showName = false
+      target = "_blank"
+      rel = "me noopener noreferrer"
+  [[menu.footer]]
+    name = "GitHub"
+    title = "GitHub"
+    url = "https://github.com/hernandavidc"
+    weight = 20
+    [menu.footer.params]
+      icon = "github"
+      showName = false
+      target = "_blank"
+      rel = "me noopener noreferrer"
