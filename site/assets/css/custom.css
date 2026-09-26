@@ -1,0 +1,59 @@
+/* Congo limita la columna del artículo a max-w-prose (65ch); junto al índice
+   lateral (max-w-xs) eso deja espacio muerto a la derecha del contenedor.
+   Se deja que el contenido crezca hasta ocupar todo el ancho disponible. */
+section.prose > .max-w-prose {
+  max-width: none;
+}
+
+/* Sin espacio sobrante, el índice lateral se encogería a su contenido mínimo;
+   en escritorio conserva su ancho completo (el max-w-xs de Congo). */
+@media (min-width: 1024px) {
+  section.prose > .lg\:max-w-xs {
+    width: 20rem;
+    flex-shrink: 0;
+  }
+}
+
+/* Índice lateral: Congo le da max-height: 100vh estando pegado a top-10 (2.5rem),
+   así que se salía por abajo y mostraba la barra nativa (gruesa en Windows). */
+@media (min-width: 1024px) {
+  .toc {
+    max-height: calc(100vh - 5rem);
+    padding-bottom: 1rem;
+    overscroll-behavior: contain;
+    /* Barra delgada del color del tema: Chrome/Edge 121+, Firefox y Safari 18.2+.
+       En Mac las barras ya son flotantes; esto iguala Windows sin librerías. */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--color-neutral-400), 0.5) transparent;
+  }
+
+  /* Con JS (assets/js/toc.js) solo se despliegan las subsecciones de la
+     sección que se está leyendo; sin JS el índice queda completo. */
+  .toc-js #TableOfContents li > ul {
+    display: none;
+  }
+  .toc-js #TableOfContents li.toc-open > ul {
+    display: block;
+  }
+}
+
+/* En móvil el índice va arriba del artículo, no pegado: sin caja con scroll
+   propio, y solo con las secciones principales para que no empuje el texto. */
+@media (max-width: 1023px) {
+  .toc {
+    max-height: none;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .toc-js #TableOfContents ul ul {
+    display: none;
+  }
+}
+
+.toc-js #TableOfContents a.toc-active {
+  color: rgb(var(--color-primary-600));
+  font-weight: 600;
+}
+.dark .toc-js #TableOfContents a.toc-active {
+  color: rgb(var(--color-primary-300));
+}

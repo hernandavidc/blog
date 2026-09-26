@@ -1,0 +1,5 @@
+{{/* Índice lateral colapsable (assets/js/toc.js). Solo en páginas con índice. */}}
+{{ if and .IsPage (in .TableOfContents "<ul") }}
+  {{ $toc := resources.Get "js/toc.js" | minify | fingerprint }}
+  <script defer src="{{ $toc.RelPermalink }}" integrity="{{ $toc.Data.Integrity }}"></script>
+{{ end }}
