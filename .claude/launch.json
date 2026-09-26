@@ -6,6 +6,12 @@
       "runtimeExecutable": "hugo",
       "runtimeArgs": ["server", "--disableFastRender", "--source", "site", "--port", "1377"],
       "port": 1377
+    },
+    {
+      "name": "hugo-drafts",
+      "runtimeExecutable": "hugo",
+      "runtimeArgs": ["server", "-D", "--disableFastRender", "--source", "site", "--port", "1378"],
+      "port": 1378
     }
   ]
 }
